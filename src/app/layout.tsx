@@ -28,7 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${instrumentSerif.variable} dark scroll-smooth`}>
-      <body className="antialiased min-h-screen relative flex flex-col bg-[#0a0a0a] text-[#f5f5f5] selection:bg-white/20 selection:text-white font-body overflow-x-hidden">
+      <body className="antialiased min-h-screen relative flex flex-col bg-[#0b1310] text-[#f3f0e8] selection:bg-[#e8935a]/30 selection:text-white font-body overflow-x-hidden">
         <InteractiveBackground />
         <Navigation />
         <div className="flex-grow relative z-10">
@@ -38,4 +38,3 @@ export default function RootLayout({
     </html>
   );
 }
-

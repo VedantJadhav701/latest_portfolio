@@ -4,7 +4,8 @@ import React, { useState, useEffect, useRef } from 'react';
 
 // ============================================================================
 // ASSETS & CONFIGURATION
-// Vedant's new enhanced high-res photo:
+// Vedant's cropped, upscaled photo — tightly framed to the subject so the
+// figure fills the hero without leaving dead space around it.
 // ============================================================================
 export const BG_IMAGE_1 = '/vedant_photo.png';
 export const BG_IMAGE_2 = '/vedant_photo.png';
@@ -46,6 +47,7 @@ const ARC_CONFIGS = [
     value: '50M',
     suffix: '+',
     label: 'PARAMS TRAINED',
+    color: '#f0ad7a',
   },
   {
     r: 395,
@@ -55,6 +57,7 @@ const ARC_CONFIGS = [
     value: '35',
     suffix: '%',
     label: 'RAG ACCURACY',
+    color: '#8fd6be',
   },
   {
     r: 460,
@@ -64,6 +67,7 @@ const ARC_CONFIGS = [
     value: '45',
     suffix: '%',
     label: 'LATENCY CUT',
+    color: '#d9b26b',
   },
 ];
 
@@ -175,15 +179,21 @@ export default function Hero() {
   };
 
   return (
-    <div id="home" className="relative min-h-screen bg-white tracking-[-0.02em] font-mono select-none overflow-hidden">
+    <div id="home" className="relative min-h-screen bg-[#0b1310] tracking-[-0.02em] font-mono select-none overflow-hidden">
       {/* ==================== HERO SECTION ==================== */}
       <section
         ref={containerRef}
-        className="relative h-[100dvh] w-full overflow-hidden bg-black"
+        className="relative h-[100dvh] w-full overflow-hidden bg-[#0b1310]"
       >
+        {/* Layer 0: Ambient copper/teal glow so the negative space reads as designed, not empty */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <div className="absolute top-[-10%] left-[5%] w-[600px] h-[600px] bg-[#e8935a]/10 rounded-full blur-[160px]" />
+          <div className="absolute bottom-[-15%] right-[10%] w-[560px] h-[560px] bg-[#63bfa3]/12 rounded-full blur-[150px]" />
+        </div>
+
         {/* Layer 1: Grid Background (z-0) with mouse parallax */}
         <div className="absolute inset-0 z-0 pointer-events-none">
-          <svg className="w-full h-full opacity-10">
+          <svg className="w-full h-full opacity-[0.08]">
             <pattern
               id="hero-grid-pattern"
               width="48"
@@ -192,27 +202,34 @@ export default function Hero() {
               x={gridPos.x}
               y={gridPos.y}
             >
-              <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#64748b" strokeWidth="0.6" />
+              <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#93a39a" strokeWidth="0.6" />
             </pattern>
             <rect width="100%" height="100%" fill="url(#hero-grid-pattern)" />
           </svg>
         </div>
 
-        {/* Layer 2: Base Image (z-10) - Enhanced high-res photo fitted seamlessly */}
+        {/* Layer 2: Base Image (z-10) — cropped tight to the subject, sized to fill the
+            frame vertically so no dead/black margin shows around the figure. */}
         <div
-          className="absolute inset-0 z-10 bg-contain bg-no-repeat bg-bottom md:bg-[right_12%_bottom] animate-kenburns pointer-events-none pt-16"
+          className="absolute inset-0 z-10 bg-no-repeat bg-bottom md:bg-[right_8%_bottom] animate-kenburns pointer-events-none pt-16"
           style={{
             backgroundImage: `url("${BG_IMAGE_1}")`,
-            filter: 'brightness(1.04) contrast(1.08)',
+            backgroundSize: 'auto 108%',
+            filter: 'brightness(1.05) contrast(1.08)',
           }}
         />
 
-        {/* Layer 3: Cursor Spotlight Reveal Layer (z-30) - Cyber Blue Glow Spotlight */}
+        {/* Layer 2b: Vignette to melt the photo's edges into the page background */}
+        <div className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-t from-[#0b1310] via-transparent to-transparent" />
+        <div className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-r from-[#0b1310]/70 via-transparent to-transparent" />
+
+        {/* Layer 3: Cursor Spotlight Reveal Layer (z-30) — copper glow spotlight */}
         <div
-          className="absolute inset-0 z-30 bg-contain bg-no-repeat bg-bottom md:bg-[right_12%_bottom] pointer-events-none pt-16"
+          className="absolute inset-0 z-30 bg-no-repeat bg-bottom md:bg-[right_8%_bottom] pointer-events-none pt-16"
           style={{
             backgroundImage: `url("${BG_IMAGE_2}")`,
-            filter: 'brightness(1.20) contrast(1.15) drop-shadow(0 0 40px rgba(78, 133, 191, 0.6))',
+            backgroundSize: 'auto 108%',
+            filter: 'brightness(1.22) contrast(1.15) drop-shadow(0 0 40px rgba(232, 147, 90, 0.55))',
             maskImage: maskUrl ? `url(${maskUrl})` : 'none',
             WebkitMaskImage: maskUrl ? `url(${maskUrl})` : 'none',
             maskSize: '100% 100%',
@@ -240,11 +257,11 @@ export default function Hero() {
                     x2={data.x2}
                     y2={data.y2}
                   >
-                    <stop offset="0%" stopColor="white" stopOpacity="0" />
-                    <stop offset="22%" stopColor="white" stopOpacity="0.5" />
-                    <stop offset="55%" stopColor="white" stopOpacity="0.5" />
-                    <stop offset="85%" stopColor="white" stopOpacity="0.1" />
-                    <stop offset="100%" stopColor="white" stopOpacity="0" />
+                    <stop offset="0%" stopColor={config.color} stopOpacity="0" />
+                    <stop offset="22%" stopColor={config.color} stopOpacity="0.6" />
+                    <stop offset="55%" stopColor={config.color} stopOpacity="0.6" />
+                    <stop offset="85%" stopColor={config.color} stopOpacity="0.15" />
+                    <stop offset="100%" stopColor={config.color} stopOpacity="0" />
                   </linearGradient>
                 );
               })}
@@ -279,7 +296,7 @@ export default function Hero() {
                     cx={data.dotX}
                     cy={data.dotY}
                     r="3.4"
-                    fill="white"
+                    fill={config.color}
                     className="arc-dot"
                     style={{ animationDelay: `${dotDelay}s` }}
                   />
@@ -290,8 +307,8 @@ export default function Hero() {
                     cy={data.dotY}
                     r="7"
                     fill="none"
-                    stroke="white"
-                    strokeOpacity="0.35"
+                    stroke={config.color}
+                    strokeOpacity="0.4"
                     className="arc-ring"
                     style={{ animationDelay: `${ringDelay}s` }}
                   />
@@ -300,7 +317,7 @@ export default function Hero() {
                   <text
                     x={data.dotX + 16}
                     y={data.dotY + 4}
-                    fill="white"
+                    fill="#f3f0e8"
                     fontSize="32"
                     fontWeight="bold"
                     className="arc-text"
@@ -316,7 +333,7 @@ export default function Hero() {
                   <text
                     x={data.dotX + 18}
                     y={data.dotY + 22}
-                    fill="white"
+                    fill="#f3f0e8"
                     fillOpacity="0.8"
                     fontSize="8.5"
                     fontWeight="600"
@@ -366,18 +383,18 @@ export default function Hero() {
           >
             <button
               onClick={() => handleScrollTo('#projects')}
-              className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full shadow-lg shadow-black/30 bg-white text-gray-900 text-xs sm:text-sm font-semibold hover:scale-[1.04] active:scale-95 transition-all duration-200 relative overflow-hidden group"
+              className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full shadow-lg shadow-black/30 bg-[#f3f0e8] text-[#0b1310] text-xs sm:text-sm font-semibold hover:scale-[1.04] active:scale-95 transition-all duration-200 relative overflow-hidden group"
             >
               <span className="relative z-10 flex items-center gap-2">
                 <span>View Projects</span>
                 <span>&rarr;</span>
               </span>
-              <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out pointer-events-none" />
+              <span className="absolute inset-0 bg-gradient-to-r from-transparent via-[#e8935a]/50 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out pointer-events-none" />
             </button>
 
             <button
               onClick={() => handleScrollTo('#contact')}
-              className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full border border-white/20 bg-black/40 backdrop-blur-md text-white text-xs sm:text-sm font-semibold hover:bg-white/10 hover:border-white/40 hover:scale-[1.04] active:scale-95 transition-all duration-200"
+              className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full border border-white/20 bg-black/40 backdrop-blur-md text-white text-xs sm:text-sm font-semibold hover:bg-white/10 hover:border-[#e8935a]/50 hover:scale-[1.04] active:scale-95 transition-all duration-200"
             >
               Get in Touch
             </button>

@@ -33,8 +33,8 @@ const PROJECTS: Project[] = [
     link: 'https://huggingface.co/vedantjadhav701/SparkAI-50M-Instruct',
     linkText: 'Hugging Face',
     colSpan: 'md:col-span-7',
-    accentGradient: 'from-cyan-500/25 via-indigo-500/15 to-transparent',
-    badgeStyle: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30',
+    accentGradient: 'from-[#e8935a]/25 via-[#63bfa3]/12 to-transparent',
+    badgeStyle: 'bg-[#e8935a]/10 text-[#f0ad7a] border-[#e8935a]/30',
   },
   {
     title: 'Vidya Educational LLM',
@@ -51,8 +51,8 @@ const PROJECTS: Project[] = [
     link: 'https://vidya-edu.vercel.app/',
     linkText: 'Live Demo',
     colSpan: 'md:col-span-5',
-    accentGradient: 'from-emerald-500/25 via-teal-500/15 to-transparent',
-    badgeStyle: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
+    accentGradient: 'from-[#63bfa3]/25 via-[#8fd6be]/12 to-transparent',
+    badgeStyle: 'bg-[#63bfa3]/10 text-[#8fd6be] border-[#63bfa3]/30',
   },
   {
     title: 'WinFix OmniAgent',
@@ -69,8 +69,8 @@ const PROJECTS: Project[] = [
     link: 'https://github.com/VedantJadhav701',
     linkText: 'GitHub Repo',
     colSpan: 'md:col-span-5',
-    accentGradient: 'from-purple-500/25 via-fuchsia-500/15 to-transparent',
-    badgeStyle: 'bg-purple-500/10 text-purple-300 border-purple-500/30',
+    accentGradient: 'from-[#d9b26b]/25 via-[#e8935a]/10 to-transparent',
+    badgeStyle: 'bg-[#d9b26b]/10 text-[#d9b26b] border-[#d9b26b]/30',
   },
   {
     title: 'AutoStack AI',
@@ -87,8 +87,8 @@ const PROJECTS: Project[] = [
     link: 'https://autostack-ai.vercel.app/',
     linkText: 'Live Demo',
     colSpan: 'md:col-span-7',
-    accentGradient: 'from-amber-500/25 via-orange-500/15 to-transparent',
-    badgeStyle: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
+    accentGradient: 'from-[#f0ad7a]/25 via-[#d9b26b]/12 to-transparent',
+    badgeStyle: 'bg-[#f0ad7a]/10 text-[#f0ad7a] border-[#f0ad7a]/30',
   },
   {
     title: 'TinyVLM',
@@ -105,34 +105,34 @@ const PROJECTS: Project[] = [
     link: 'https://github.com/VedantJadhav701/TinyVLM',
     linkText: 'GitHub Repo',
     colSpan: 'md:col-span-12',
-    accentGradient: 'from-blue-500/25 via-indigo-500/15 to-transparent',
-    badgeStyle: 'bg-blue-500/10 text-blue-300 border-blue-500/30',
+    accentGradient: 'from-[#8fd6be]/25 via-[#63bfa3]/12 to-transparent',
+    badgeStyle: 'bg-[#8fd6be]/10 text-[#8fd6be] border-[#8fd6be]/30',
   },
 ];
 
 export default function Projects() {
   return (
-    <section id="projects" className="bg-[#060810] py-20 md:py-28 relative z-10 border-t border-indigo-500/20">
+    <section id="projects" className="bg-[#0b1310] py-20 md:py-28 relative z-10 border-t border-[#e8935a]/15">
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 40, scale: 0.96 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ type: 'spring', stiffness: 120, damping: 16 }}
           className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-6"
         >
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-0.5 bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-full" />
-              <span className="text-xs text-cyan-400 font-semibold uppercase tracking-[0.3em] font-mono">
+              <span className="w-8 h-0.5 accent-gradient rounded-full" />
+              <span className="text-xs text-[#f0ad7a] font-semibold uppercase tracking-[0.3em] font-mono">
                 SELECTED WORK
               </span>
             </div>
-            <h2 className="text-4xl md:text-6xl font-normal tracking-tight text-white">
-              Featured <span className="bg-gradient-to-r from-cyan-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent italic font-display">projects</span>
+            <h2 className="text-4xl md:text-6xl font-normal tracking-tight text-[#f3f0e8]">
+              Featured <span className="accent-gradient-text italic font-display">projects</span>
             </h2>
-            <p className="text-sm md:text-base text-slate-400 mt-3 max-w-lg leading-relaxed">
+            <p className="text-sm md:text-base text-[#93a39a] mt-3 max-w-lg leading-relaxed">
               A selection of AI systems, language models, and autonomous frameworks built from concept to production.
             </p>
           </div>
@@ -141,7 +141,7 @@ export default function Projects() {
             href="https://github.com/VedantJadhav701"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-2 px-6 py-3 rounded-full border border-indigo-500/30 bg-[#0f172a]/80 backdrop-blur-md text-xs font-semibold text-white hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] hover:scale-105 transition-all group"
+            className="hidden md:inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#e8935a]/30 bg-[#16211d]/80 backdrop-blur-md text-xs font-semibold text-[#f3f0e8] hover:border-[#e8935a] hover:shadow-[0_0_25px_rgba(232,147,90,0.3)] hover:scale-105 transition-all group"
           >
             <span>View GitHub Repos</span>
             <span className="text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
@@ -153,11 +153,11 @@ export default function Projects() {
           {PROJECTS.map((project, index) => (
             <motion.div
               key={project.title}
-              initial={{ opacity: 0, y: 40, scale: 0.95 }}
+              initial={{ opacity: 0, y: 44, scale: 0.93 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.65, delay: index * 0.1, ease: 'easeOut' }}
-              className={`${project.colSpan} group relative rounded-3xl bg-[#0f172a]/70 backdrop-blur-xl border border-slate-800 p-7 md:p-9 hover:border-cyan-400/50 hover:shadow-[0_0_35px_rgba(56,189,248,0.2)] transition-all duration-300 flex flex-col justify-between overflow-hidden`}
+              transition={{ type: 'spring', stiffness: 120, damping: 15, delay: index * 0.08 }}
+              className={`${project.colSpan} group relative rounded-3xl bg-[#16211d]/80 backdrop-blur-xl border border-[#24332d] p-7 md:p-9 hover:border-[#e8935a]/50 hover:shadow-[0_0_35px_rgba(232,147,90,0.18)] transition-all duration-300 flex flex-col justify-between overflow-hidden`}
             >
               {/* Background Accent Gradient */}
               <div
@@ -174,7 +174,7 @@ export default function Projects() {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-cyan-300 font-mono transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs text-[#93a39a] hover:text-[#f0ad7a] font-mono transition-colors"
                   >
                     <span>{project.linkText}</span>
                     <span className="text-[10px] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -184,23 +184,23 @@ export default function Projects() {
                 </div>
 
                 {/* Project Titles */}
-                <h3 className="text-2xl sm:text-3xl font-bold text-white mb-1 group-hover:text-cyan-200 transition-colors">
+                <h3 className="text-2xl sm:text-3xl font-bold text-[#f3f0e8] mb-1 group-hover:text-[#f0ad7a] transition-colors">
                   {project.title}
                 </h3>
-                <h4 className="text-sm font-display italic text-indigo-300 mb-4">
+                <h4 className="text-sm font-display italic text-[#8fd6be] mb-4">
                   {project.subtitle}
                 </h4>
 
                 {/* Description */}
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+                <p className="text-xs sm:text-sm text-[#c9d3ce] leading-relaxed mb-6">
                   {project.description}
                 </p>
 
                 {/* Bullets */}
-                <ul className="space-y-2 mb-6 text-xs text-slate-300 font-mono">
+                <ul className="space-y-2 mb-6 text-xs text-[#c9d3ce] font-mono">
                   {project.bullets.map((bullet, i) => (
                     <li key={i} className="flex items-start gap-2.5">
-                      <span className="text-cyan-400 font-bold">&bull;</span>
+                      <span className="text-[#e8935a] font-bold">&bull;</span>
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -208,12 +208,12 @@ export default function Projects() {
               </div>
 
               {/* Tags & Action Footer */}
-              <div className="relative z-10 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+              <div className="relative z-10 pt-4 border-t border-[#24332d] flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[10px] font-mono text-cyan-200 px-2.5 py-1 rounded-md bg-slate-900/80 border border-slate-700/60"
+                      className="text-[10px] font-mono text-[#8fd6be] px-2.5 py-1 rounded-md bg-[#0e1714] border border-[#24332d]"
                     >
                       {tag}
                     </span>
@@ -224,7 +224,7 @@ export default function Projects() {
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative inline-flex items-center gap-1.5 text-xs font-semibold text-white px-4 py-1.5 rounded-full bg-indigo-600/30 border border-indigo-500/40 hover:bg-cyan-500 hover:text-gray-900 transition-all shadow-md"
+                  className="relative inline-flex items-center gap-1.5 text-xs font-semibold text-[#0b1310] px-4 py-1.5 rounded-full bg-[#e8935a] hover:bg-[#f0ad7a] transition-all shadow-md"
                 >
                   <span>View — <span className="font-display italic">{project.title}</span></span>
                 </a>

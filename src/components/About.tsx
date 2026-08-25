@@ -20,7 +20,7 @@ const FOCUS_AREAS = [
 
 export default function About() {
   return (
-    <section id="about" className="bg-[#0a0a0a] py-16 md:py-24 relative z-10 border-t border-[#1f1f1f]">
+    <section id="about" className="bg-[#0e1714] py-16 md:py-24 relative z-10 border-t border-[#24332d]">
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column */}
@@ -32,21 +32,21 @@ export default function About() {
             className="lg:col-span-5"
           >
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-[#1f1f1f]" />
-              <span className="text-xs text-[#878787] uppercase tracking-[0.3em] font-mono">
+              <span className="w-8 h-px bg-[#24332d]" />
+              <span className="text-xs text-[#93a39a] uppercase tracking-[0.3em] font-mono">
                 ENGINEERING PHILOSOPHY
               </span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-normal text-[#f5f5f5] tracking-tight mb-6 leading-tight">
+            <h2 className="text-4xl md:text-5xl font-normal text-[#f3f0e8] tracking-tight mb-6 leading-tight">
               Where research <br />
-              <span className="font-display italic text-[#f5f5f5]">meets production</span>
+              <span className="font-display italic accent-gradient-text">meets production</span>
             </h2>
-            <div className="space-y-4 text-sm md:text-base text-[#878787] leading-relaxed">
+            <div className="space-y-4 text-sm md:text-base text-[#93a39a] leading-relaxed">
               <p>
-                I am an <strong className="text-[#f5f5f5]">AI Engineer</strong> specializing in Generative AI, Large Language Models (LLMs), Vision Language Models (VLMs), Domain-Specific Language Models (DSLMs), Agentic AI, and Physical AI.
+                I am an <strong className="text-[#f3f0e8]">AI Engineer</strong> specializing in Generative AI, Large Language Models (LLMs), Vision Language Models (VLMs), Domain-Specific Language Models (DSLMs), Agentic AI, and Physical AI.
               </p>
               <p>
-                My work spans building enterprise-grade RAG systems, multi-agent architectures, state-space models (Mamba-2), and high-performance inference pipelines with <span className="text-[#f5f5f5]">PyTorch, LangGraph, FastAPI, Qdrant, Docker, and NVIDIA GPUs</span>.
+                My work spans building enterprise-grade RAG systems, multi-agent architectures, state-space models (Mamba-2), and high-performance inference pipelines with <span className="text-[#f0ad7a]">PyTorch, LangGraph, FastAPI, Qdrant, Docker, and NVIDIA GPUs</span>.
               </p>
               <p>
                 As a published researcher, my contributions focus on state-space models, multi-agent systems, healthcare AI alignment, and embodied intelligence.
@@ -59,21 +59,21 @@ export default function About() {
             {FOCUS_AREAS.map((item, index) => (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.7, delay: index * 0.1 }}
-                className="rounded-3xl bg-[#141414] border border-[#1f1f1f] p-6 md:p-8 hover:border-white/20 transition-all duration-300"
+                initial={{ opacity: 0, y: 36, scale: 0.94 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ type: 'spring', stiffness: 140, damping: 16, delay: index * 0.1 }}
+                className="rounded-3xl bg-[#16211d] border border-[#24332d] p-6 md:p-8 hover:border-[#e8935a]/40 hover:shadow-[0_0_30px_rgba(232,147,90,0.12)] transition-all duration-300"
               >
                 <div className="flex items-center justify-between gap-4 mb-3">
-                  <h3 className="text-xl font-normal text-[#f5f5f5]">
+                  <h3 className="text-xl font-normal text-[#f3f0e8]">
                     {item.title}
                   </h3>
-                  <span className="text-xs font-mono text-[#878787]">
+                  <span className="text-xs font-mono text-[#63bfa3]">
                     0{index + 1}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#878787] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#93a39a] leading-relaxed">
                   {item.desc}
                 </p>
               </motion.div>

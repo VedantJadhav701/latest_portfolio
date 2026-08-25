@@ -38,7 +38,7 @@ const ACHIEVEMENTS = [
 
 export default function Achievements() {
   return (
-    <section id="achievements" className="bg-[#0a0a0a] py-16 md:py-24 relative z-10 border-t border-[#1f1f1f]">
+    <section id="achievements" className="bg-[#0e1714] py-16 md:py-24 relative z-10 border-t border-[#24332d]">
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
         {/* Header */}
         <motion.div
@@ -49,13 +49,13 @@ export default function Achievements() {
           className="mb-12 md:mb-16"
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-[#1f1f1f]" />
-            <span className="text-xs text-[#878787] uppercase tracking-[0.3em] font-mono">
+            <span className="w-8 h-px bg-[#24332d]" />
+            <span className="text-xs text-[#93a39a] uppercase tracking-[0.3em] font-mono">
               HONORS &amp; AWARDS
             </span>
           </div>
-          <h2 className="text-4xl md:text-6xl font-normal text-[#f5f5f5] tracking-tight">
-            Hackathons &amp; <span className="font-display italic text-[#f5f5f5]">achievements</span>
+          <h2 className="text-4xl md:text-6xl font-normal text-[#f3f0e8] tracking-tight">
+            Hackathons &amp; <span className="font-display italic accent-gradient-text">achievements</span>
           </h2>
         </motion.div>
 
@@ -64,25 +64,25 @@ export default function Achievements() {
           {ACHIEVEMENTS.map((item, index) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 36, scale: 0.94 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.7, delay: index * 0.08 }}
-              className="rounded-3xl bg-[#141414] border border-[#1f1f1f] p-6 hover:border-white/20 transition-all duration-300 flex flex-col justify-between"
+              transition={{ type: 'spring', stiffness: 130, damping: 16, delay: index * 0.08 }}
+              className="rounded-3xl bg-[#16211d] border border-[#24332d] p-6 hover:border-[#e8935a]/40 hover:shadow-[0_0_30px_rgba(232,147,90,0.12)] transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="text-xs font-mono accent-gradient-text font-bold">
                     {item.rank}
                   </span>
-                  <span className="text-[10px] font-mono text-[#878787] px-2.5 py-0.5 rounded-full bg-[#0a0a0a] border border-[#1f1f1f]">
+                  <span className="text-[10px] font-mono text-[#93a39a] px-2.5 py-0.5 rounded-full bg-[#0e1714] border border-[#24332d]">
                     {item.year}
                   </span>
                 </div>
-                <h3 className="text-xl font-normal text-[#f5f5f5] mb-2">
+                <h3 className="text-xl font-normal text-[#f3f0e8] mb-2">
                   {item.title}
                 </h3>
-                <p className="text-xs text-[#878787] font-mono">
+                <p className="text-xs text-[#93a39a] font-mono">
                   {item.detail}
                 </p>
               </div>

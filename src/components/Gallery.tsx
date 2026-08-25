@@ -20,7 +20,7 @@ export default function Gallery() {
   const [selectedImg, setSelectedImg] = useState<string | null>(null);
 
   return (
-    <section id="gallery" className="bg-[#0a0a0a] py-16 md:py-24 relative z-10 border-t border-[#1f1f1f]">
+    <section id="gallery" className="bg-[#0e1714] py-16 md:py-24 relative z-10 border-t border-[#24332d]">
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
         {/* Header */}
         <motion.div
@@ -31,15 +31,15 @@ export default function Gallery() {
           className="mb-12 md:mb-16"
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-[#1f1f1f]" />
-            <span className="text-xs text-[#878787] uppercase tracking-[0.3em] font-mono">
+            <span className="w-8 h-px bg-[#24332d]" />
+            <span className="text-xs text-[#93a39a] uppercase tracking-[0.3em] font-mono">
               VISUAL LOG
             </span>
           </div>
-          <h2 className="text-4xl md:text-6xl font-normal text-[#f5f5f5] tracking-tight">
-            Visual <span className="font-display italic text-[#f5f5f5]">playground</span>
+          <h2 className="text-4xl md:text-6xl font-normal text-[#f3f0e8] tracking-tight">
+            Visual <span className="font-display italic accent-gradient-text">playground</span>
           </h2>
-          <p className="text-sm text-[#878787] mt-3">
+          <p className="text-sm text-[#93a39a] mt-3">
             Moments from hackathons, research conferences, and engineering showcases.
           </p>
         </motion.div>
@@ -49,12 +49,12 @@ export default function Gallery() {
           {GALLERY_IMAGES.map((img, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: '-30px' }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
+              transition={{ type: 'spring', stiffness: 140, damping: 16, delay: index * 0.05 }}
               onClick={() => setSelectedImg(img.src)}
-              className="group relative aspect-square rounded-2xl overflow-hidden border border-[#1f1f1f] bg-[#141414] cursor-pointer hover:border-white/30 transition-all duration-300"
+              className="group relative aspect-square rounded-2xl overflow-hidden border border-[#24332d] bg-[#16211d] cursor-pointer hover:border-[#e8935a]/50 transition-all duration-300"
             >
               <Image
                 src={img.src}
@@ -64,9 +64,9 @@ export default function Gallery() {
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                <span className="text-xs font-mono text-[#f5f5f5] flex items-center justify-between w-full">
+                <span className="text-xs font-mono text-[#f3f0e8] flex items-center justify-between w-full">
                   <span>{img.label}</span>
-                  <span className="font-display italic">View ↗</span>
+                  <span className="font-display italic text-[#f0ad7a]">View ↗</span>
                 </span>
               </div>
             </motion.div>
@@ -88,7 +88,7 @@ export default function Gallery() {
               initial={{ scale: 0.9 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.9 }}
-              className="relative max-w-4xl max-h-[85vh] w-full h-full rounded-2xl overflow-hidden border border-white/10"
+              className="relative max-w-4xl max-h-[85vh] w-full h-full rounded-2xl overflow-hidden border border-[#f3f0e8]/10"
             >
               <Image
                 src={selectedImg}
