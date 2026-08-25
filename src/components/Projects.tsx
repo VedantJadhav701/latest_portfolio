@@ -106,7 +106,7 @@ const PROJECTS: Project[] = [
 
 export default function Projects() {
   return (
-    <section id="work" className="bg-[#0a0a0a] py-16 md:py-24 relative z-10 border-t border-[#1f1f1f]">
+    <section id="projects" className="bg-[#0a0a0a] py-16 md:py-24 relative z-10 border-t border-[#1f1f1f]">
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
         {/* Section Header */}
         <motion.div
