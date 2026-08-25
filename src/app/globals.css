@@ -19,44 +19,57 @@
 }
 
 :root {
-  --bg: 0 0% 4%;
-  --surface: 0 0% 8%;
-  --text: 0 0% 96%;
-  --muted: 0 0% 53%;
-  --stroke: 0 0% 12%;
-  --accent: 0 0% 96%;
+  --bg: 224 71% 4%;
+  --surface: 224 50% 8%;
+  --text: 0 0% 98%;
+  --muted: 215 20.2% 65.1%;
+  --stroke: 217.2 32.6% 17.5%;
+  --accent: 199 89% 48%;
 }
 
 @theme {
-  --color-bg: hsl(var(--bg));
-  --color-surface: hsl(var(--surface));
-  --color-text-primary: hsl(var(--text));
-  --color-muted: hsl(var(--muted));
-  --color-stroke: hsl(var(--stroke));
+  --color-bg: #060810;
+  --color-surface: #0f172a;
+  --color-text-primary: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-stroke: #1e293b;
   --font-body: 'JetBrains Mono', monospace;
   --font-display: 'JetBrains Mono', monospace;
 }
 
 body {
-  background-color: hsl(var(--bg));
-  color: hsl(var(--text));
+  background-color: #060810;
+  color: #f8fafc;
   font-family: 'JetBrains Mono', monospace;
 }
 
 /* Custom Utilities */
 .accent-gradient {
-  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+  background: linear-gradient(90deg, #00f2fe 0%, #4f46e5 100%);
 }
 
 .accent-gradient-text {
-  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+  background: linear-gradient(90deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .halftone-overlay {
-  background-image: radial-gradient(circle, #000 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(0, 242, 254, 0.15) 1px, transparent 1px);
   background-size: 4px 4px;
+}
+
+/* Glassmorphism & Cyber Card Effects */
+.glass-card {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.cyber-card-glow {
+  box-shadow: 0 0 35px -5px rgba(79, 70, 229, 0.25);
 }
 
 /* Keyframe Animations */
@@ -87,14 +100,6 @@ body {
 .animate-gradient-shift {
   background-size: 200% 200%;
   animation: gradient-shift 6s ease infinite;
-}
-
-/* Glassmorphism */
-.glass-card {
-  background: rgba(20, 20, 20, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Cyberpunk Hero Animations */
