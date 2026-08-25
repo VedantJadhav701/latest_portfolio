@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X } from 'lucide-react';
 
 // ============================================================================
 // ASSETS & CONFIGURATION
@@ -69,8 +68,6 @@ const ARC_CONFIGS = [
 ];
 
 export default function Hero() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState('Projects');
   const [maskUrl, setMaskUrl] = useState<string>('');
   const [gridPos, setGridPos] = useState({ x: 0, y: 0 });
 
@@ -170,17 +167,7 @@ export default function Hero() {
     };
   }, []);
 
-  const navLinks = [
-    { label: 'Projects', href: '#projects' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Research', href: '#research' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Achievements', href: '#achievements' },
-  ];
-
-  const handleScrollTo = (href: string, label: string) => {
-    setActiveTab(label);
-    setMobileMenuOpen(false);
+  const handleScrollTo = (href: string) => {
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
@@ -189,105 +176,6 @@ export default function Hero() {
 
   return (
     <div id="home" className="relative min-h-screen bg-white tracking-[-0.02em] font-mono select-none overflow-hidden">
-      {/* ==================== NAVBAR ==================== */}
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between md:justify-center p-4 sm:p-5 pointer-events-auto">
-        {/* Desktop View (md+): One centered pill */}
-        <div className="hidden md:flex items-center gap-1 bg-black/60 backdrop-blur-md rounded-full pl-3 pr-2 py-2 nav-drop border border-white/10">
-          {/* Logo SVG - Vedant's Initials Geometric Logo */}
-          <a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="group flex items-center gap-2 pr-1"
-          >
-            <svg className="w-5 h-5 text-white shrink-0 fill-current" viewBox="0 0 256 256">
-              <path d="M 256 64 L 256 128 L 192.5 128 L 160 95 L 128 64 L 96 95 L 63.5 128 L 64 128 L 128 192 L 128 256 L 64.5 256 L 32 223 L 0 192 L 0 64 L 64 0 L 192 0 Z M 256 192 L 256 256 L 192.5 256 L 160 223 L 128 192 L 128 128 L 192 128 Z" />
-            </svg>
-            <span className="text-xs font-bold text-white tracking-widest font-mono">VJ</span>
-          </a>
-
-          {/* Links */}
-          <div className="flex items-center gap-1 ml-2">
-            {navLinks.map((link) => {
-              const isActive = activeTab === link.label;
-              return (
-                <button
-                  key={link.label}
-                  onClick={() => handleScrollTo(link.href, link.label)}
-                  className={`text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full transition-colors ${
-                    isActive
-                      ? 'bg-white/15 text-white'
-                      : 'text-gray-300 hover:bg-white/10 hover:text-white'
-                  }`}
-                >
-                  {link.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* CTA */}
-          <button
-            onClick={() => handleScrollTo('#contact', 'Contact')}
-            className="bg-white text-gray-900 text-xs sm:text-sm font-semibold px-5 py-1.5 rounded-full hover:bg-gray-100 ml-1 transition-colors"
-          >
-            Connect
-          </button>
-        </div>
-
-        {/* Mobile View (<md): Logo Pill Left & Hamburger Pill Right */}
-        <div className="flex md:hidden items-center justify-between w-full">
-          {/* Logo Pill */}
-          <a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="bg-black/60 backdrop-blur-md rounded-full px-3 py-2 flex items-center gap-2 nav-drop border border-white/10"
-          >
-            <svg className="w-5 h-5 text-white fill-current" viewBox="0 0 256 256">
-              <path d="M 256 64 L 256 128 L 192.5 128 L 160 95 L 128 64 L 96 95 L 63.5 128 L 64 128 L 128 192 L 128 256 L 64.5 256 L 32 223 L 0 192 L 0 64 L 64 0 L 192 0 Z M 256 192 L 256 256 L 192.5 256 L 160 223 L 128 192 L 128 128 L 192 128 Z" />
-            </svg>
-            <span className="text-xs font-bold text-white tracking-widest font-mono">VJ</span>
-          </a>
-
-          {/* Menu Toggle Pill */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="bg-black/60 backdrop-blur-md rounded-full p-2.5 text-white nav-drop focus:outline-none border border-white/10"
-            aria-label="Toggle Menu"
-          >
-            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile Menu Dropdown */}
-      {mobileMenuOpen && (
-        <div className="fixed top-0 left-0 right-0 z-40 pt-16 pb-6 px-5 shadow-lg bg-white md:hidden">
-          <div className="flex flex-col">
-            {navLinks.map((link) => (
-              <button
-                key={link.label}
-                onClick={() => handleScrollTo(link.href, link.label)}
-                className="text-left text-gray-800 font-medium py-3 border-b border-gray-100 hover:text-black transition-colors"
-              >
-                {link.label}
-              </button>
-            ))}
-            <button
-              onClick={() => handleScrollTo('#contact', 'Contact')}
-              className="w-full mt-4 bg-gray-900 text-white text-center py-3 rounded-full font-semibold hover:bg-black transition-colors"
-            >
-              Connect
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* ==================== HERO SECTION ==================== */}
       <section
         ref={containerRef}
@@ -477,7 +365,7 @@ export default function Hero() {
             style={{ animationDelay: '0.7s' }}
           >
             <button
-              onClick={() => handleScrollTo('#projects', 'Projects')}
+              onClick={() => handleScrollTo('#projects')}
               className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full shadow-lg shadow-black/30 bg-white text-gray-900 text-xs sm:text-sm font-semibold hover:scale-[1.04] active:scale-95 transition-all duration-200 relative overflow-hidden group"
             >
               <span className="relative z-10 flex items-center gap-2">
@@ -488,7 +376,7 @@ export default function Hero() {
             </button>
 
             <button
-              onClick={() => handleScrollTo('#contact', 'Contact')}
+              onClick={() => handleScrollTo('#contact')}
               className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full border border-white/20 bg-black/40 backdrop-blur-md text-white text-xs sm:text-sm font-semibold hover:bg-white/10 hover:border-white/40 hover:scale-[1.04] active:scale-95 transition-all duration-200"
             >
               Get in Touch
