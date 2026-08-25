@@ -5,7 +5,7 @@ import { Menu, X } from 'lucide-react';
 
 // ============================================================================
 // ASSETS & CONFIGURATION
-// Vedant's photo with background removed:
+// Vedant's enhanced high-res photo:
 // ============================================================================
 export const BG_IMAGE_1 = '/vedant_photo.png';
 export const BG_IMAGE_2 = '/vedant_photo.png';
@@ -44,33 +44,33 @@ const ARC_CONFIGS = [
     startDeg: 16,
     endDeg: 92,
     dotDeg: 46,
-    value: '10',
+    value: '50M',
     suffix: '+',
-    label: 'YEARS REAL',
+    label: 'PARAMS TRAINED',
   },
   {
     r: 395,
     startDeg: -56,
     endDeg: 60,
     dotDeg: 2,
-    value: '40',
-    suffix: '+',
-    label: 'USE FORMS',
+    value: '35',
+    suffix: '%',
+    label: 'RAG ACCURACY',
   },
   {
     r: 460,
     startDeg: -14,
     endDeg: 72,
     dotDeg: 44,
-    value: '95',
+    value: '45',
     suffix: '%',
-    label: 'REPEAT MEMBERS',
+    label: 'LATENCY CUT',
   },
 ];
 
 export default function Hero() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState('Module');
+  const [activeTab, setActiveTab] = useState('Projects');
   const [maskUrl, setMaskUrl] = useState<string>('');
   const [gridPos, setGridPos] = useState({ x: 0, y: 0 });
 
@@ -170,41 +170,69 @@ export default function Hero() {
     };
   }, []);
 
-  const navLinks = ['Module', 'Case Records', 'Biotech', 'Tiers', 'Live Demo'];
+  const navLinks = [
+    { label: 'Projects', href: '#projects' },
+    { label: 'Experience', href: '#experience' },
+    { label: 'Research', href: '#research' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Achievements', href: '#achievements' },
+  ];
+
+  const handleScrollTo = (href: string, label: string) => {
+    setActiveTab(label);
+    setMobileMenuOpen(false);
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
-    <div className="relative min-h-screen bg-white tracking-[-0.02em] font-mono select-none overflow-hidden">
+    <div id="home" className="relative min-h-screen bg-white tracking-[-0.02em] font-mono select-none overflow-hidden">
       {/* ==================== NAVBAR ==================== */}
       <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between md:justify-center p-4 sm:p-5 pointer-events-auto">
         {/* Desktop View (md+): One centered pill */}
-        <div className="hidden md:flex items-center gap-1 bg-black/60 backdrop-blur-md rounded-full pl-3 pr-2 py-2 nav-drop">
-          {/* Logo SVG */}
-          <svg className="w-5 h-5 text-white shrink-0 fill-current" viewBox="0 0 256 256">
-            <path d="M 256 64 L 256 128 L 192.5 128 L 160 95 L 128 64 L 96 95 L 63.5 128 L 64 128 L 128 192 L 128 256 L 64.5 256 L 32 223 L 0 192 L 0 64 L 64 0 L 192 0 Z M 256 192 L 256 256 L 192.5 256 L 160 223 L 128 192 L 128 128 L 192 128 Z" />
-          </svg>
+        <div className="hidden md:flex items-center gap-1 bg-black/60 backdrop-blur-md rounded-full pl-3 pr-2 py-2 nav-drop border border-white/10">
+          {/* Logo SVG - Vedant's Initials Geometric Logo */}
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="group flex items-center gap-2 pr-1"
+          >
+            <svg className="w-5 h-5 text-white shrink-0 fill-current" viewBox="0 0 256 256">
+              <path d="M 256 64 L 256 128 L 192.5 128 L 160 95 L 128 64 L 96 95 L 63.5 128 L 64 128 L 128 192 L 128 256 L 64.5 256 L 32 223 L 0 192 L 0 64 L 64 0 L 192 0 Z M 256 192 L 256 256 L 192.5 256 L 160 223 L 128 192 L 128 128 L 192 128 Z" />
+            </svg>
+            <span className="text-xs font-bold text-white tracking-widest font-mono">VJ</span>
+          </a>
 
           {/* Links */}
           <div className="flex items-center gap-1 ml-2">
             {navLinks.map((link) => {
-              const isActive = activeTab === link;
+              const isActive = activeTab === link.label;
               return (
                 <button
-                  key={link}
-                  onClick={() => setActiveTab(link)}
-                  className={`text-sm font-medium px-3 py-1.5 rounded-full transition-colors ${
+                  key={link.label}
+                  onClick={() => handleScrollTo(link.href, link.label)}
+                  className={`text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full transition-colors ${
                     isActive
-                      ? 'bg-white/10 text-white'
+                      ? 'bg-white/15 text-white'
                       : 'text-gray-300 hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  {link}
+                  {link.label}
                 </button>
               );
             })}
           </div>
 
           {/* CTA */}
-          <button className="bg-white text-gray-900 text-sm font-semibold px-5 py-1.5 rounded-full hover:bg-gray-100 ml-1 transition-colors">
+          <button
+            onClick={() => handleScrollTo('#contact', 'Contact')}
+            className="bg-white text-gray-900 text-xs sm:text-sm font-semibold px-5 py-1.5 rounded-full hover:bg-gray-100 ml-1 transition-colors"
+          >
             Connect
           </button>
         </div>
@@ -212,16 +240,24 @@ export default function Hero() {
         {/* Mobile View (<md): Logo Pill Left & Hamburger Pill Right */}
         <div className="flex md:hidden items-center justify-between w-full">
           {/* Logo Pill */}
-          <div className="bg-black/60 backdrop-blur-md rounded-full px-3 py-2 flex items-center nav-drop">
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="bg-black/60 backdrop-blur-md rounded-full px-3 py-2 flex items-center gap-2 nav-drop border border-white/10"
+          >
             <svg className="w-5 h-5 text-white fill-current" viewBox="0 0 256 256">
               <path d="M 256 64 L 256 128 L 192.5 128 L 160 95 L 128 64 L 96 95 L 63.5 128 L 64 128 L 128 192 L 128 256 L 64.5 256 L 32 223 L 0 192 L 0 64 L 64 0 L 192 0 Z M 256 192 L 256 256 L 192.5 256 L 160 223 L 128 192 L 128 128 L 192 128 Z" />
             </svg>
-          </div>
+            <span className="text-xs font-bold text-white tracking-widest font-mono">VJ</span>
+          </a>
 
           {/* Menu Toggle Pill */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="bg-black/60 backdrop-blur-md rounded-full p-2.5 text-white nav-drop focus:outline-none"
+            className="bg-black/60 backdrop-blur-md rounded-full p-2.5 text-white nav-drop focus:outline-none border border-white/10"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -235,18 +271,15 @@ export default function Hero() {
           <div className="flex flex-col">
             {navLinks.map((link) => (
               <button
-                key={link}
-                onClick={() => {
-                  setActiveTab(link);
-                  setMobileMenuOpen(false);
-                }}
+                key={link.label}
+                onClick={() => handleScrollTo(link.href, link.label)}
                 className="text-left text-gray-800 font-medium py-3 border-b border-gray-100 hover:text-black transition-colors"
               >
-                {link}
+                {link.label}
               </button>
             ))}
             <button
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => handleScrollTo('#contact', 'Contact')}
               className="w-full mt-4 bg-gray-900 text-white text-center py-3 rounded-full font-semibold hover:bg-black transition-colors"
             >
               Connect
@@ -277,21 +310,21 @@ export default function Hero() {
           </svg>
         </div>
 
-        {/* Layer 2: Base Image (z-10) with Ken Burns animation */}
+        {/* Layer 2: Base Image (z-10) - Clear, natural high-res photo */}
         <div
-          className="absolute inset-0 z-10 bg-contain bg-no-repeat bg-bottom md:bg-[right_14%_bottom] animate-kenburns pointer-events-none pt-16"
+          className="absolute inset-0 z-10 bg-contain bg-no-repeat bg-bottom md:bg-[right_14%_bottom] animate-kenburns pointer-events-none pt-14"
           style={{
             backgroundImage: `url("${BG_IMAGE_1}")`,
-            filter: 'brightness(0.85) contrast(1.15) sepia(0.2) hue-rotate(-15deg)',
+            filter: 'brightness(1.02) contrast(1.05)',
           }}
         />
 
-        {/* Layer 3: Cursor Spotlight Reveal Layer (z-30) */}
+        {/* Layer 3: Cursor Spotlight Reveal Layer (z-30) - Cyber Blue Glow Spotlight */}
         <div
-          className="absolute inset-0 z-30 bg-contain bg-no-repeat bg-bottom md:bg-[right_14%_bottom] pointer-events-none pt-16"
+          className="absolute inset-0 z-30 bg-contain bg-no-repeat bg-bottom md:bg-[right_14%_bottom] pointer-events-none pt-14"
           style={{
             backgroundImage: `url("${BG_IMAGE_2}")`,
-            filter: 'brightness(1.15) contrast(1.2) drop-shadow(0 0 35px rgba(239, 68, 68, 0.45))',
+            filter: 'brightness(1.18) contrast(1.15) drop-shadow(0 0 35px rgba(78, 133, 191, 0.5))',
             maskImage: maskUrl ? `url(${maskUrl})` : 'none',
             WebkitMaskImage: maskUrl ? `url(${maskUrl})` : 'none',
             maskSize: '100% 100%',
@@ -411,40 +444,56 @@ export default function Hero() {
           </svg>
         </div>
 
-        {/* Layer 5: Hero Text Block (z-50) */}
-        <div className="absolute bottom-12 sm:bottom-16 md:bottom-24 left-5 sm:left-8 md:left-12 max-w-[300px] sm:max-w-md z-50 pointer-events-auto">
+        {/* Layer 5: Hero Text Block (z-50) tailored for Vedant Sanjay Jadhav */}
+        <div className="absolute bottom-10 sm:bottom-14 md:bottom-20 left-5 sm:left-8 md:left-12 max-w-[320px] sm:max-w-xl z-50 pointer-events-auto">
           {/* Eyebrow */}
           <div
-            className="text-[11px] sm:text-xs font-semibold tracking-[0.12em] text-white/90 hero-rise mb-3"
+            className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold tracking-[0.15em] text-white/90 hero-rise mb-3 uppercase"
             style={{ animationDelay: '0.15s' }}
           >
-            Gateway to your <em className="italic">augmented self</em>
+            <span className="w-2 h-2 rounded-full accent-gradient animate-pulse" />
+            AI Engineer &amp; LLM Researcher &bull; Pune, India
           </div>
 
           {/* H1 */}
           <h1
-            className="text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.08em] text-white font-bold hero-rise mb-4"
+            className="text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.06em] text-white font-bold hero-rise mb-4"
             style={{ animationDelay: '0.3s' }}
           >
-            A window <br /> of coming <br /> enhancements
+            Vedant Sanjay Jadhav
           </h1>
 
-          {/* Paragraph */}
+          {/* Subtitle / Paragraph */}
           <p
-            className="text-sm sm:text-base text-white/90 leading-relaxed hero-rise mb-6"
+            className="text-xs sm:text-base text-white/85 leading-relaxed hero-rise mb-6 max-w-lg"
             style={{ animationDelay: '0.5s' }}
           >
-            A future where carbon fiber, titanium, and human instinct align. Not machine. Not human. Something wonderfully poised between.
+            Specializing in Mamba-2 &amp; Transformer LLMs, Agentic AI Workflows, Multilingual SLMs, and Production RAG &amp; MLOps.
           </p>
 
-          {/* CTA Button */}
-          <button
-            className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full shadow-lg shadow-black/20 bg-white text-gray-900 text-sm font-semibold hover:scale-[1.04] active:scale-95 transition-all duration-200 relative overflow-hidden group hero-rise"
+          {/* CTA Buttons */}
+          <div
+            className="flex flex-wrap items-center gap-3 hero-rise"
             style={{ animationDelay: '0.7s' }}
           >
-            <span className="relative z-10">Reserve Now</span>
-            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out pointer-events-none" />
-          </button>
+            <button
+              onClick={() => handleScrollTo('#projects', 'Projects')}
+              className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full shadow-lg shadow-black/30 bg-white text-gray-900 text-xs sm:text-sm font-semibold hover:scale-[1.04] active:scale-95 transition-all duration-200 relative overflow-hidden group"
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                <span>View Projects</span>
+                <span>&rarr;</span>
+              </span>
+              <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out pointer-events-none" />
+            </button>
+
+            <button
+              onClick={() => handleScrollTo('#contact', 'Contact')}
+              className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full border border-white/20 bg-black/40 backdrop-blur-md text-white text-xs sm:text-sm font-semibold hover:bg-white/10 hover:border-white/40 hover:scale-[1.04] active:scale-95 transition-all duration-200"
+            >
+              Get in Touch
+            </button>
+          </div>
         </div>
       </section>
     </div>
