@@ -279,7 +279,7 @@ export default function Hero() {
 
         {/* Layer 2: Base Image (z-10) with Ken Burns animation */}
         <div
-          className="absolute inset-0 z-10 bg-contain md:bg-cover bg-center md:bg-right-bottom bg-no-repeat animate-kenburns pointer-events-none"
+          className="absolute inset-0 z-10 bg-contain bg-no-repeat bg-bottom md:bg-[right_14%_bottom] animate-kenburns pointer-events-none pt-16"
           style={{
             backgroundImage: `url("${BG_IMAGE_1}")`,
             filter: 'brightness(0.85) contrast(1.15) sepia(0.2) hue-rotate(-15deg)',
@@ -288,7 +288,7 @@ export default function Hero() {
 
         {/* Layer 3: Cursor Spotlight Reveal Layer (z-30) */}
         <div
-          className="absolute inset-0 z-30 bg-contain md:bg-cover bg-center md:bg-right-bottom bg-no-repeat pointer-events-none"
+          className="absolute inset-0 z-30 bg-contain bg-no-repeat bg-bottom md:bg-[right_14%_bottom] pointer-events-none pt-16"
           style={{
             backgroundImage: `url("${BG_IMAGE_2}")`,
             filter: 'brightness(1.15) contrast(1.2) drop-shadow(0 0 35px rgba(239, 68, 68, 0.45))',
