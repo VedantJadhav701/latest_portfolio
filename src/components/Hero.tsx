@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 
 // ============================================================================
 // ASSETS & CONFIGURATION
-// Vedant's enhanced high-res photo:
+// Vedant's new enhanced high-res photo:
 // ============================================================================
 export const BG_IMAGE_1 = '/vedant_photo.png';
 export const BG_IMAGE_2 = '/vedant_photo.png';
@@ -198,21 +198,21 @@ export default function Hero() {
           </svg>
         </div>
 
-        {/* Layer 2: Base Image (z-10) - Full space coverage (bg-cover) with zero black margins */}
+        {/* Layer 2: Base Image (z-10) - Enhanced high-res photo fitted seamlessly */}
         <div
-          className="absolute inset-0 z-10 bg-cover bg-no-repeat bg-bottom md:bg-[right_10%_bottom] animate-kenburns pointer-events-none pt-12"
+          className="absolute inset-0 z-10 bg-contain bg-no-repeat bg-bottom md:bg-[right_12%_bottom] animate-kenburns pointer-events-none pt-16"
           style={{
             backgroundImage: `url("${BG_IMAGE_1}")`,
-            filter: 'brightness(1.02) contrast(1.05)',
+            filter: 'brightness(1.04) contrast(1.08)',
           }}
         />
 
         {/* Layer 3: Cursor Spotlight Reveal Layer (z-30) - Cyber Blue Glow Spotlight */}
         <div
-          className="absolute inset-0 z-30 bg-cover bg-no-repeat bg-bottom md:bg-[right_10%_bottom] pointer-events-none pt-12"
+          className="absolute inset-0 z-30 bg-contain bg-no-repeat bg-bottom md:bg-[right_12%_bottom] pointer-events-none pt-16"
           style={{
             backgroundImage: `url("${BG_IMAGE_2}")`,
-            filter: 'brightness(1.18) contrast(1.15) drop-shadow(0 0 35px rgba(78, 133, 191, 0.5))',
+            filter: 'brightness(1.20) contrast(1.15) drop-shadow(0 0 40px rgba(78, 133, 191, 0.6))',
             maskImage: maskUrl ? `url(${maskUrl})` : 'none',
             WebkitMaskImage: maskUrl ? `url(${maskUrl})` : 'none',
             maskSize: '100% 100%',
