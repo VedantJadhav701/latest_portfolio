@@ -208,13 +208,12 @@ export default function Hero() {
           </svg>
         </div>
 
-        {/* Layer 2: Base Image (z-10) — cropped tight to the subject, sized to fill the
-            frame vertically so no dead/black margin shows around the figure. */}
+        {/* Layer 2: Base Image (z-10) — Vedant photo fitted seamlessly to screen */}
         <div
-          className="absolute inset-0 z-10 bg-no-repeat bg-bottom md:bg-[right_8%_bottom] animate-kenburns pointer-events-none pt-16"
+          className="absolute inset-0 z-10 bg-no-repeat bg-bottom md:bg-[right_10%_bottom] animate-kenburns pointer-events-none pt-16"
           style={{
             backgroundImage: `url("${BG_IMAGE_1}")`,
-            backgroundSize: 'auto 108%',
+            backgroundSize: 'contain',
             filter: 'brightness(1.05) contrast(1.08)',
           }}
         />
@@ -225,10 +224,10 @@ export default function Hero() {
 
         {/* Layer 3: Cursor Spotlight Reveal Layer (z-30) — copper glow spotlight */}
         <div
-          className="absolute inset-0 z-30 bg-no-repeat bg-bottom md:bg-[right_8%_bottom] pointer-events-none pt-16"
+          className="absolute inset-0 z-30 bg-no-repeat bg-bottom md:bg-[right_10%_bottom] pointer-events-none pt-16"
           style={{
             backgroundImage: `url("${BG_IMAGE_2}")`,
-            backgroundSize: 'auto 108%',
+            backgroundSize: 'contain',
             filter: 'brightness(1.22) contrast(1.15) drop-shadow(0 0 40px rgba(232, 147, 90, 0.55))',
             maskImage: maskUrl ? `url(${maskUrl})` : 'none',
             WebkitMaskImage: maskUrl ? `url(${maskUrl})` : 'none',
