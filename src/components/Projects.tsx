@@ -12,6 +12,7 @@ interface Project {
   tags: string[];
   link: string;
   linkText: string;
+  githubLink?: string;
   colSpan: string;
   accentGradient: string;
   badgeStyle: string;
@@ -104,9 +105,28 @@ const PROJECTS: Project[] = [
     tags: ['VLM', 'PyTorch', 'Cross-Modal Alignment', 'Image Captioning'],
     link: 'https://github.com/VedantJadhav701/TinyVLM',
     linkText: 'GitHub Repo',
-    colSpan: 'md:col-span-12',
+    colSpan: 'md:col-span-6',
     accentGradient: 'from-[#8fd6be]/25 via-[#63bfa3]/12 to-transparent',
     badgeStyle: 'bg-[#8fd6be]/10 text-[#8fd6be] border-[#8fd6be]/30',
+  },
+  {
+    title: 'AI Demand Intelligence Platform',
+    subtitle: 'Business Intelligence & Forecasting',
+    category: 'ML & Demand Intelligence',
+    description:
+      'An end-to-end demand forecasting and business intelligence platform that turns historical sales data into forecasts, demand insights, and actionable business decisions.',
+    bullets: [
+      'Automated demand analysis & trend/seasonality profiling',
+      'Time-series forecasting with production-oriented ML pipeline',
+      'Business-oriented demand intelligence console with FastAPI & Streamlit',
+    ],
+    tags: ['Python', 'Pandas', 'Scikit-learn', 'FastAPI', 'Streamlit', 'MLOps'],
+    link: 'https://demand-ai.vercel.app/',
+    linkText: 'Live Demo',
+    githubLink: 'https://github.com/VedantJadhav701/ai-demand-intelligence-platform',
+    colSpan: 'md:col-span-6',
+    accentGradient: 'from-[#e8935a]/25 via-[#d9b26b]/12 to-transparent',
+    badgeStyle: 'bg-[#e8935a]/10 text-[#f0ad7a] border-[#e8935a]/30',
   },
 ];
 
@@ -170,17 +190,35 @@ export default function Projects() {
                   <span className={`text-[11px] font-mono font-semibold uppercase tracking-wider px-3 py-1 rounded-full border ${project.badgeStyle}`}>
                     {project.category}
                   </span>
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-[#93a39a] hover:text-[#f0ad7a] font-mono transition-colors"
-                  >
-                    <span>{project.linkText}</span>
-                    <span className="text-[10px] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                      ↗
-                    </span>
-                  </a>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs text-[#93a39a] hover:text-[#f0ad7a] font-mono transition-colors"
+                    >
+                      <span>{project.linkText}</span>
+                      <span className="text-[10px] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        ↗
+                      </span>
+                    </a>
+                    {project.githubLink && (
+                      <>
+                        <span className="text-[#24332d] text-xs">|</span>
+                        <a
+                          href={project.githubLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs text-[#93a39a] hover:text-[#f0ad7a] font-mono transition-colors"
+                        >
+                          <span>GitHub</span>
+                          <span className="text-[10px] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                            ↗
+                          </span>
+                        </a>
+                      </>
+                    )}
+                  </div>
                 </div>
 
                 {/* Project Titles */}
