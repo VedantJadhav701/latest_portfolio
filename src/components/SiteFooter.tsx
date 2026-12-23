@@ -1,4 +1,5 @@
 import PuneTime from '@/components/PuneTime';
+import VisitorCount from '@/components/VisitorCount';
 import { EMAIL, LINKS } from '@/lib/content';
 
 export default function SiteFooter() {
@@ -10,7 +11,10 @@ export default function SiteFooter() {
         {EMAIL}
       </a>
       <div className="foot-row">
-        <PuneTime />
+        <div>
+          <PuneTime />
+          <VisitorCount />
+        </div>
         <p className="links">
           <a href={LINKS.github}>GitHub</a>
           <a href={LINKS.huggingface}>Hugging Face</a>

@@ -970,6 +970,12 @@ a:hover {
   margin-top: clamp(3rem, 7vw, 6rem);
 }
 
+.visitors {
+  min-height: 1lh;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 800px) {
   .top nav .top-section:nth-last-child(-n + 2) {
     display: none;
