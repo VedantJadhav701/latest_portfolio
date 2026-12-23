@@ -1,0 +1,1 @@
+Vedant Jadhav. I train language models, then make them small enough to run on a phone, a laptop or a single GPU.

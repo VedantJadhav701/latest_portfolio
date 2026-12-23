@@ -1,39 +1,43 @@
-import type { Metadata } from 'next';
-import { Inter, Instrument_Serif } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Anek_Latin } from 'next/font/google';
+import { LINKS, SITE_URL } from '@/lib/content';
 import './globals.css';
-import Navigation from '@/components/Navigation';
-import InteractiveBackground from '@/components/InteractiveBackground';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-body',
-});
+const anek = Anek_Latin({ subsets: ['latin'], axes: ['wdth'], variable: '--font-anek' });
 
-const instrumentSerif = Instrument_Serif({
-  weight: '400',
-  style: ['italic', 'normal'],
-  subsets: ['latin'],
-  variable: '--font-display',
-});
+const title = 'Vedant Jadhav, AI engineer';
+const description =
+  'I train language models, then make them small enough to run on a phone, a laptop or a single GPU. Projects, papers and experience.';
 
 export const metadata: Metadata = {
-  title: 'Vedant Jadhav | AI Engineer (LLMs & Agentic AI)',
-  description: 'Portfolio of Vedant Sanjay Jadhav — AI Engineer specializing in Mamba/Transformer LLMs, Agentic AI, Multimodal systems, and high-performance RAG.',
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', url: '/', siteName: 'Vedant Jadhav', title, description },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: '#ffffff', colorScheme: 'light' };
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Vedant Sanjay Jadhav',
+  alternateName: 'Vedant Jadhav',
+  url: SITE_URL,
+  jobTitle: 'AI Engineer Intern',
+  worksFor: { '@type': 'Organization', name: 'Tech Mahindra' },
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Pimpri Chinchwad University' },
+  sameAs: Object.values(LINKS),
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${instrumentSerif.variable} dark scroll-smooth`}>
-      <body className="antialiased min-h-screen relative flex flex-col bg-[#0b1310] text-[#f3f0e8] selection:bg-[#e8935a]/30 selection:text-white font-body overflow-x-hidden">
-        <InteractiveBackground />
-        <Navigation />
-        <div className="flex-grow relative z-10">
-          {children}
-        </div>
+    <html lang="en" className={anek.variable}>
+      <body>
+        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </body>
     </html>
   );
