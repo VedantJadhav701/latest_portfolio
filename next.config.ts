@@ -8,7 +8,8 @@ const nextConfig: NextConfig = {
       { source: '/experience', destination: '/#experience', permanent: true },
       { source: '/achievements', destination: '/#awards', permanent: true },
       { source: '/gallery', destination: '/#awards', permanent: true },
-      { source: '/vedant_jadhav_resume_latest.pdf', destination: '/vedantjadhav_resume.pdf', permanent: true },
+      { source: '/vedant_jadhav_resume_latest.pdf', destination: '/', permanent: false },
+      { source: '/vedantjadhav_resume.pdf', destination: '/', permanent: false },
     ];
   },
 };

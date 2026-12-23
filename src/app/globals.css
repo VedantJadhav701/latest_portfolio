@@ -908,10 +908,6 @@ a:hover {
     display: none;
   }
 
-  .top-actions a:not(.button) {
-    display: none;
-  }
-
   .hero-foot,
   .about,
   .row,
@@ -997,5 +993,71 @@ a:hover {
 @media (max-width: 340px) {
   .top-home ~ .top-section:nth-child(3) {
     display: none;
+  }
+}
+
+/* Laptops and up: a smaller scale than phones, where text is read closer in. */
+@media (min-width: 801px) {
+  html {
+    font-size: 87.5%;
+  }
+
+  .name {
+    font-size: min(15vw, 27svh);
+  }
+
+  .hero-lede {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.875rem;
+  }
+
+  .about {
+    grid-template-columns: 4fr 8fr;
+  }
+
+  .about-copy {
+    font-size: 1.25rem;
+  }
+
+  .project-copy h3,
+  .more-title {
+    font-size: 1.3125rem;
+  }
+
+  .bars-value {
+    font-size: 1.625rem;
+  }
+
+  .cards :is(h2, h3) {
+    font-size: 1.375rem;
+  }
+
+  .cover {
+    font-size: clamp(2.25rem, 4.4vw, 4.5rem);
+  }
+
+  .papers li:first-child h3 {
+    font-size: 1.5rem;
+  }
+
+  .page-title {
+    font-size: 3rem;
+  }
+
+  .article h1 {
+    font-size: 2.5rem;
+  }
+
+  .mail {
+    font-size: 2.125rem;
+  }
+}
+
+@media (min-width: 2200px) {
+  html {
+    font-size: 100%;
   }
 }

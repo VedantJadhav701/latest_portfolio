@@ -3,7 +3,6 @@
 
 export const SITE_URL = 'https://vedantjadhav-ai.vercel.app';
 export const EMAIL = 'vedantjadhav1414@gmail.com';
-export const RESUME = '/vedantjadhav_resume.pdf';
 
 export const LINKS = {
   github: 'https://github.com/VedantJadhav701',

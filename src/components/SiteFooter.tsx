@@ -1,5 +1,5 @@
 import PuneTime from '@/components/PuneTime';
-import { EMAIL, LINKS, RESUME } from '@/lib/content';
+import { EMAIL, LINKS } from '@/lib/content';
 
 export default function SiteFooter() {
   return (
@@ -16,7 +16,6 @@ export default function SiteFooter() {
           <a href={LINKS.huggingface}>Hugging Face</a>
           <a href={LINKS.linkedin}>LinkedIn</a>
           <a href={LINKS.orcid}>ORCID</a>
-          <a href={RESUME}>Resume</a>
         </p>
       </div>
     </footer>

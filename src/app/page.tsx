@@ -5,7 +5,7 @@ import QuantisedName from '@/components/QuantisedName';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 import Work from '@/components/Work';
-import { AWARDS, EXPERIENCE, LINKS, PAPERS, RESUME, SKILLS } from '@/lib/content';
+import { AWARDS, EXPERIENCE, LINKS, PAPERS, SKILLS } from '@/lib/content';
 
 export default function Home() {
   return (
@@ -32,7 +32,6 @@ export default function Home() {
             </p>
             <p>I’m open to AI engineering roles and research collaborations.</p>
             <p className="links">
-              <a href={RESUME}>Read my resume</a>
               <a href={LINKS.github}>GitHub</a>
               <a href={LINKS.huggingface}>Hugging Face</a>
               <a href={LINKS.linkedin}>LinkedIn</a>

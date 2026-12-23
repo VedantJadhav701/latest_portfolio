@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { EMAIL, NAV, RESUME } from '@/lib/content';
+import { EMAIL, NAV } from '@/lib/content';
 
 export default function SiteHeader({ home = false }: { home?: boolean }) {
   return (
@@ -21,7 +21,6 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
           ))}
         </nav>
         <div className="top-actions">
-          <a href={RESUME}>Resume</a>
           <a className="button" href={`mailto:${EMAIL}`}>
             Email me
           </a>
