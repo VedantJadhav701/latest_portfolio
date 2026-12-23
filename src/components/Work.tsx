@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import Film from '@/components/Film';
 import { CROPS, ENGINE_MEMORY, ENGINE_SPEED, IN_DEVELOPMENT, MORE_WORK, PHONE_RUNS, SPARK_LAYERS } from '@/lib/content';
 
 function Bars({ rows }: { rows: { model: string; size?: string; value: number; label: string }[] }) {
@@ -116,19 +117,7 @@ export default function Work() {
             ['Try Vedahi', 'https://vedahi.dpulsai.com'],
           ]}
           media={
-            <video
-              className="film"
-              controls
-              playsInline
-              preload="none"
-              width={1280}
-              height={720}
-              poster="/video/vedahi-poster.webp"
-              aria-label="Vedahi launch film, 1 minute"
-              {...{ loading: 'lazy' }}
-            >
-              <source src="/video/vedahi-launch.mp4" type="video/mp4" />
-            </video>
+            <Film src="/video/vedahi-launch.mp4" poster="/video/vedahi-poster.webp" width={1080} height={608} label="Vedahi launch film" />
           }
         />
         <Project
