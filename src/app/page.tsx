@@ -24,8 +24,9 @@ export default function Home() {
           </div>
           <div className="about-copy">
             <p>
-              I’m an AI engineering intern at Tech Mahindra’s Makers Lab in Pune, on the core team for Indus Terra, a
-              30-billion-parameter multilingual model for education. I’m also in the final year of a B.Tech in AI and ML.
+              I’m based in Pune, in the final year of a B.Tech in AI and ML. From June to December 2026 I was an AI engineer
+              intern at Tech Mahindra’s Makers Lab, on the core team for Indus Terra, a 30-billion-parameter multilingual
+              model for education.
             </p>
             <p>
               Most of what I build on my own works offline: Android assistants, a desktop agent, and a tool that tells

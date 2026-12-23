@@ -27,7 +27,6 @@ const person = {
   alternateName: 'Vedant Jadhav',
   url: SITE_URL,
   jobTitle: 'AI Engineer',
-  worksFor: { '@type': 'Organization', name: 'Tech Mahindra' },
   affiliation: { '@type': 'CollegeOrUniversity', name: 'Pimpri Chinchwad University' },
   sameAs: Object.values(LINKS),
 };

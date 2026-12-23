@@ -114,9 +114,9 @@ export const EXPERIENCE = [
   {
     org: 'Tech Mahindra, Makers Lab',
     role: 'AI Engineer Intern',
-    period: 'June 2026 to now',
+    period: 'June 2026 to December 2026',
     points: [
-      'On the core team for Indus Terra, a 30-billion-parameter multilingual model for education. I test it, evaluate it and help improve it.',
+      'Worked on the core team for Indus Terra, a 30-billion-parameter multilingual model for education. I tested it, evaluated it and helped improve it.',
       'Built a customer-service chatbot for a telecom company in Indonesia by LoRA fine-tuning Qwen3-4B on about 320,000 conversations.',
       'Built IndusCraft, an add-on model that adapts Indus Terra to specific uses without retraining the full model.',
       'Built RAG and agent workflows, and evaluated NVIDIA Nemotron 3.5 under limited compute.',
