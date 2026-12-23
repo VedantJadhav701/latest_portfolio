@@ -16,6 +16,7 @@ export default function SiteFooter() {
           <a href={LINKS.huggingface}>Hugging Face</a>
           <a href={LINKS.linkedin}>LinkedIn</a>
           <a href={LINKS.x}>X</a>
+          <a href={LINKS.instagram}>Instagram</a>
           <a href={LINKS.orcid}>ORCID</a>
         </p>
       </div>

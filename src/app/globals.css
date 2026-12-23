@@ -393,6 +393,7 @@ a:hover {
 
 .viz-gold { background: #ffd564; }
 .viz-leaf { background: #d3eadb; }
+.viz-rose { background: #ffd3e0; }
 .viz-indigo { background: var(--indigo); color: #fff; }
 
 .bars {
@@ -434,6 +435,19 @@ a:hover {
   line-height: 1;
   min-width: 2.6em;
   text-align: right;
+}
+
+/* Four thinner bars, with equal tracks so lengths compare. */
+.viz-rose {
+  aspect-ratio: auto;
+}
+
+.viz-rose .bars-track {
+  height: clamp(1rem, 2vw, 2.25rem);
+}
+
+.viz-rose .bars-value {
+  min-width: 4.4em;
 }
 
 .crops {
@@ -500,6 +514,10 @@ a:hover {
 
 .more {
   margin-top: 0.75rem;
+}
+
+.more-after {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .more li {
@@ -1061,5 +1079,17 @@ a:hover {
 @media (min-width: 2200px) {
   html {
     font-size: 100%;
+  }
+}
+
+/* Narrow two-column layout: chart cards grow to fit instead of clipping. */
+@media (min-width: 801px) and (max-width: 1000px) {
+  .viz {
+    aspect-ratio: auto;
+    flex: 1 0 auto;
+  }
+
+  .layers {
+    min-height: 9rem;
   }
 }

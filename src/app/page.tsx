@@ -37,6 +37,7 @@ export default function Home() {
               <a href={LINKS.huggingface}>Hugging Face</a>
               <a href={LINKS.linkedin}>LinkedIn</a>
               <a href={LINKS.x}>X</a>
+              <a href={LINKS.instagram}>Instagram</a>
             </p>
           </div>
         </section>

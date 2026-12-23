@@ -1,24 +1,42 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { CROPS, IN_DEVELOPMENT, MORE_WORK, PHONE_RUNS, SPARK_LAYERS } from '@/lib/content';
+import { CROPS, ENGINE_MEMORY, ENGINE_SPEED, IN_DEVELOPMENT, MORE_WORK, PHONE_RUNS, SPARK_LAYERS } from '@/lib/content';
+
+function Bars({ rows }: { rows: { model: string; size?: string; value: number; label: string }[] }) {
+  const max = Math.max(...rows.map((r) => r.value));
+  return (
+    <ul className="bars">
+      {rows.map((r) => (
+        <li key={r.model}>
+          <span className="bars-label">
+            {r.model} {r.size && <small>{r.size}</small>}
+          </span>
+          <span className="bars-track">
+            <span className="bars-fill" style={{ width: `${(r.value / max) * 100}%` }} />
+          </span>
+          <span className="bars-value">{r.label}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function PhoneChart() {
   return (
     <div className="viz viz-gold">
       <p className="viz-title">Tokens per second on a Moto G54, offline</p>
-      <ul className="bars">
-        {PHONE_RUNS.map((r) => (
-          <li key={r.model}>
-            <span className="bars-label">
-              {r.model} <small>{r.size}</small>
-            </span>
-            <span className="bars-track">
-              <span className="bars-fill" style={{ width: `${(r.tps / 28.8) * 100}%` }} />
-            </span>
-            <span className="bars-value">{r.label}</span>
-          </li>
-        ))}
-      </ul>
+      <Bars rows={PHONE_RUNS} />
+    </div>
+  );
+}
+
+function EngineChart() {
+  return (
+    <div className="viz viz-rose">
+      <p className="viz-title">Private memory, Qwen2.5 1.5B on a Moto G54</p>
+      <Bars rows={ENGINE_MEMORY} />
+      <p className="viz-title">Writing speed, tokens per second</p>
+      <Bars rows={ENGINE_SPEED} />
     </div>
   );
 }
@@ -177,7 +195,19 @@ export default function Work() {
       </div>
 
       <h3 className="more-title">In development</h3>
-      <ul className="more">
+      <div className="projects">
+        <Project
+          wide
+          name="Mobile inference engine"
+          text="A C++ engine I’m writing to run small language models offline on budget Android phones. It writes as fast as llama.cpp on its default settings, with about a tenth of the private memory, the kind that gets apps killed when a phone runs low. Reading a long prompt is still about 11% slower."
+          links={[
+            ['Code', 'https://github.com/VedantJadhav701/Mobile-inference-engine'],
+            ['Full results', 'https://github.com/VedantJadhav701/Mobile-inference-engine/blob/HEAD/bench/results/2026-12-15_phase2_qwen1.5b_q4_0.md'],
+          ]}
+          media={<EngineChart />}
+        />
+      </div>
+      <ul className="more more-after">
         {IN_DEVELOPMENT.map((w) => (
           <li key={w.name}>
             <a href={w.href}>{w.name}</a>

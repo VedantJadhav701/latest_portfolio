@@ -9,6 +9,7 @@ export const LINKS = {
   huggingface: 'https://huggingface.co/vedantjadhav701',
   linkedin: 'https://linkedin.com/in/vedantjadhav-ai',
   x: 'https://x.com/vedant__701',
+  instagram: 'https://www.instagram.com/vedanttech.ai',
   orcid: 'https://orcid.org/0009-0002-6784-9511',
 };
 
@@ -30,9 +31,9 @@ export const PRECISIONS = [
 
 // Moto G54, from the Edge AI repository.
 export const PHONE_RUNS = [
-  { model: 'SmolLM2 360M', size: '270 MB, 4-bit', tps: 28.8, label: '28.8' },
-  { model: 'Bonsai 4B', size: '0.57 GB, 1-bit', tps: 20, label: '~20' },
-  { model: 'Bonsai 8B', size: '1.15 GB, 1-bit', tps: 18.5, label: '~18.5' },
+  { model: 'SmolLM2 360M', size: '270 MB, 4-bit', value: 28.8, label: '28.8' },
+  { model: 'Bonsai 4B', size: '0.57 GB, 1-bit', value: 20, label: '~20' },
+  { model: 'Bonsai 8B', size: '1.15 GB, 1-bit', value: 18.5, label: '~18.5' },
 ];
 
 // Classes per crop, from the AgriEdge accuracy report. Adds up to 103.
@@ -45,12 +46,18 @@ export const CROPS: [string, number][] = [
 // layer_types from the SparkAI-50M-Instruct config.
 export const SPARK_LAYERS = Array.from({ length: 12 }, (_, i) => (i % 6 === 0 ? 'attention' : 'mamba'));
 
+// Qwen2.5-1.5B Q4_0 on a Moto G54, 2 threads, from bench/results in the engine's repository.
+// llama.cpp's memory is with its default settings (mmap and repacking).
+export const ENGINE_MEMORY = [
+  { model: 'My engine', value: 95, label: '95 MB' },
+  { model: 'llama.cpp', value: 1031, label: '1,031 MB' },
+];
+export const ENGINE_SPEED = [
+  { model: 'My engine', value: 10.17, label: '10.2' },
+  { model: 'llama.cpp', value: 10.33, label: '10.3' },
+];
+
 export const IN_DEVELOPMENT: { name: string; text: string; href: string }[] = [
-  {
-    name: 'Mobile inference engine',
-    text: 'A C++ engine that runs small language models offline on budget Android phones. Built to hold its speed as the phone heats up, and to stay alive when memory runs short.',
-    href: 'https://github.com/VedantJadhav701/Mobile-inference-engine',
-  },
   {
     name: 'Maya',
     text: 'A voice assistant for Windows. Talk to her and she opens apps, types for you, reads your screen and takes meeting notes. Speech, voice and language model all run on a laptop with a 4 GB GPU.',
