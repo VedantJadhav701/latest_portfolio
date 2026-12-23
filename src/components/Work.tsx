@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { CROPS, MORE_WORK, PHONE_RUNS, SPARK_LAYERS } from '@/lib/content';
+import { CROPS, IN_DEVELOPMENT, MORE_WORK, PHONE_RUNS, SPARK_LAYERS } from '@/lib/content';
 
 function PhoneChart() {
   return (
@@ -175,6 +175,16 @@ export default function Work() {
           }
         />
       </div>
+
+      <h3 className="more-title">In development</h3>
+      <ul className="more">
+        {IN_DEVELOPMENT.map((w) => (
+          <li key={w.name}>
+            <a href={w.href}>{w.name}</a>
+            <span>{w.text}</span>
+          </li>
+        ))}
+      </ul>
 
       <h3 className="more-title">More work</h3>
       <ul className="more">

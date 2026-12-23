@@ -8,6 +8,7 @@ export const LINKS = {
   github: 'https://github.com/VedantJadhav701',
   huggingface: 'https://huggingface.co/vedantjadhav701',
   linkedin: 'https://linkedin.com/in/vedantjadhav-ai',
+  x: 'https://x.com/vedant__701',
   orcid: 'https://orcid.org/0009-0002-6784-9511',
 };
 
@@ -44,9 +45,21 @@ export const CROPS: [string, number][] = [
 // layer_types from the SparkAI-50M-Instruct config.
 export const SPARK_LAYERS = Array.from({ length: 12 }, (_, i) => (i % 6 === 0 ? 'attention' : 'mamba'));
 
+export const IN_DEVELOPMENT: { name: string; text: string; href: string }[] = [
+  {
+    name: 'Mobile inference engine',
+    text: 'A C++ engine that runs small language models offline on budget Android phones. Built to hold its speed as the phone heats up, and to stay alive when memory runs short.',
+    href: 'https://github.com/VedantJadhav701/Mobile-inference-engine',
+  },
+  {
+    name: 'Maya',
+    text: 'A voice assistant for Windows. Talk to her and she opens apps, types for you, reads your screen and takes meeting notes. Speech, voice and language model all run on a laptop with a 4 GB GPU.',
+    href: 'https://github.com/VedantJadhav701/maya-desktop-assistant',
+  },
+];
+
 export const MORE_WORK = [
   { name: 'Research Jarvis', text: 'Watches arXiv, searches your own papers and answers with citations.', href: 'https://github.com/VedantJadhav701/Research-Jarvis' },
-  { name: 'Maya', text: 'A voice assistant for Windows that runs locally on a 4 GB laptop GPU.', href: 'https://github.com/VedantJadhav701/maya-desktop-assistant' },
   { name: 'Vidya', text: 'A 1.7B model tuned for NCERT science and maths in 11 Indian languages.', href: 'https://huggingface.co/vedantjadhav701/edu-qwen-1.7b-merged' },
   { name: 'WinFix OmniAgent', text: 'Agents that diagnose Windows problems, with a safety check before each tool runs.', href: 'https://github.com/VedantJadhav701/winfix-omniagent' },
   { name: 'TinyVLM', text: 'A small vision language model for captioning and visual questions.', href: 'https://github.com/VedantJadhav701/TinyVLM' },

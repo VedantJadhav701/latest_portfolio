@@ -187,6 +187,11 @@ a:hover {
   max-width: 24em;
 }
 
+.hero-role {
+  font-weight: 650;
+  margin-bottom: 0.5rem;
+}
+
 .bits legend {
   color: var(--soft);
   margin-bottom: 0.4rem;
@@ -327,11 +332,11 @@ a:hover {
   margin-top: 0.5rem;
 }
 
-.project-wide .project-copy {
-  max-width: none;
+.project-wide {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--gap);
+  align-items: end;
 }
 
 .shot,
@@ -517,6 +522,7 @@ a:hover {
 }
 
 .more span {
+  max-width: 46em;
   color: var(--soft);
 }
 
@@ -915,7 +921,7 @@ a:hover {
   .article,
   .chart-pair,
   .projects,
-  .project-wide .project-copy,
+  .project-wide,
   .papers,
   .jobs article {
     grid-template-columns: minmax(0, 1fr);
@@ -923,10 +929,6 @@ a:hover {
 
   .name {
     font-size: min(23vw, 40svh);
-  }
-
-  .project-wide .project-copy {
-    gap: 0.25rem;
   }
 
   .more li,

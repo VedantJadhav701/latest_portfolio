@@ -14,6 +14,7 @@ export default function Home() {
 
       <main id="main">
         <QuantisedName>
+          <p className="hero-role">I’m an AI engineer, building in AI infra, post-training, and custom models.</p>
           <p>I train language models, then make them small enough to run on a phone, a laptop or a single GPU.</p>
         </QuantisedName>
 
@@ -35,6 +36,7 @@ export default function Home() {
               <a href={LINKS.github}>GitHub</a>
               <a href={LINKS.huggingface}>Hugging Face</a>
               <a href={LINKS.linkedin}>LinkedIn</a>
+              <a href={LINKS.x}>X</a>
             </p>
           </div>
         </section>

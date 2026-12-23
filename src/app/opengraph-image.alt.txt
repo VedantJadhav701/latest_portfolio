@@ -1,1 +1,1 @@
-Vedant Jadhav. I train language models, then make them small enough to run on a phone, a laptop or a single GPU.
+Vedant Jadhav. I’m an AI engineer, building in AI infra, post-training, and custom models. I train language models, then make them small enough to run on a phone, a laptop or a single GPU.
