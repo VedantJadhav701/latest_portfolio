@@ -592,6 +592,7 @@ a:hover {
 }
 
 .cover-leaf { background: #d3eadb; color: #00534f; }
+.cover-rose { background: #ffd3e0; color: #8a0a40; }
 .cover-indigo { background: var(--indigo); color: #fff; }
 
 .page-title {
@@ -1056,7 +1057,11 @@ a:hover {
   }
 
   .cover {
-    font-size: clamp(2.25rem, 4.4vw, 4.5rem);
+    font-size: clamp(1.75rem, 3.3vw, 3.75rem);
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .papers li:first-child h3 {

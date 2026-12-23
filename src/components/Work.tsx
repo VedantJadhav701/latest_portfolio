@@ -203,6 +203,7 @@ export default function Work() {
           links={[
             ['Code', 'https://github.com/VedantJadhav701/Mobile-inference-engine'],
             ['Full results', 'https://github.com/VedantJadhav701/Mobile-inference-engine/blob/HEAD/bench/results/2026-12-15_phase2_qwen1.5b_q4_0.md'],
+            ['How it works', '/writing/a-phone-llm-engine-with-a-tenth-of-the-memory'],
           ]}
           media={<EngineChart />}
         />
