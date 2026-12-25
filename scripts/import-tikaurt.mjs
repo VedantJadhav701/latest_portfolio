@@ -13,10 +13,6 @@ const must = (value, what) => {
   if (!value) throw new Error(`The report has changed: could not find ${what}`);
   return value;
 };
-const swap = (text, from, to) => {
-  must(text.includes(from), JSON.stringify(from));
-  return text.replaceAll(from, to);
-};
 
 const label = (main, small) => `<span class="chart-label">${main}${small ? ` <small>${small}</small>` : ''}</span>`;
 const tone = (color) => (color === 'llama' ? ' is-llama' : color === 'rest' ? ' is-rest' : '');
@@ -66,12 +62,6 @@ body = body
   .replace(/href="\.\.\/bench\/results\/"/g, `href="${REPO}/tree/main/bench/results"`)
   .replace(/href="\.\.\//g, `href="${REPO}/blob/main/`);
 
-// The library is out, so the diagram should not call it planned.
-body = swap(
-  body,
-  'a test app today; a ready-made Android library is planned (Phase 4)',
-  'the TikauRT app, or your own app with the Android library',
-);
 body = body.replace(
   /<p>TikauRT is made by [\s\S]*?(As of [^.]+\.)[\s\S]*?<\/p>/,
   `<p>$1 The same report, with the raw data beside it, is <a href="${REPO}/blob/main/docs/TikauRT.md">in the repository</a>.</p>`,
