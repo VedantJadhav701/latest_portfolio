@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Film from '@/components/Film';
-import { CROPS, ENGINE_MEMORY, ENGINE_SPEED, IN_DEVELOPMENT, MORE_WORK, PHONE_RUNS, SPARK_LAYERS } from '@/lib/content';
+import { CROPS, IN_DEVELOPMENT, MORE_WORK, PHONE_RUNS, SPARK_LAYERS, TIKAURT_MEMORY, TIKAURT_SPEED } from '@/lib/content';
 
 function Bars({ rows }: { rows: { model: string; size?: string; value: number; label: string }[] }) {
   const max = Math.max(...rows.map((r) => r.value));
@@ -31,13 +31,23 @@ function PhoneChart() {
   );
 }
 
-function EngineChart() {
+function TikauCard() {
   return (
-    <div className="viz viz-rose">
-      <p className="viz-title">Private memory, Qwen2.5 1.5B on a Moto G54</p>
-      <Bars rows={ENGINE_MEMORY} />
-      <p className="viz-title">Writing speed, tokens per second</p>
-      <Bars rows={ENGINE_SPEED} />
+    <div className="viz viz-rose viz-tikau">
+      <Film
+        silent
+        src="/video/tikaurt-demo.mp4"
+        poster="/video/tikaurt-poster.webp"
+        width={400}
+        height={856}
+        label="The TikauRT app writes an answer, is killed in the middle, is opened again, and the answer goes on"
+      />
+      <div>
+        <p className="viz-title">Private memory, Llama 3.2 1B on a Moto G54</p>
+        <Bars rows={TIKAURT_MEMORY} />
+        <p className="viz-title">Writing speed, tokens per second</p>
+        <Bars rows={TIKAURT_SPEED} />
+      </div>
     </div>
   );
 }
@@ -121,6 +131,17 @@ export default function Work() {
           }
         />
         <Project
+          wide
+          name="TikauRT"
+          text="My own engine for running language models inside an Android app, offline. If Android closes the app in the middle of an answer, the answer carries on when you open it again: 100 stress runs, 120 kills, nothing lost. It writes as fast as llama.cpp on its default settings with a fraction of the private memory. Free and open source, with a library on Maven Central."
+          links={[
+            ['Code', 'https://github.com/VedantJadhav701/TikauRT'],
+            ['Download the app', 'https://github.com/VedantJadhav701/TikauRT/releases/tag/app-v0.1.0'],
+            ['How it works, with every measurement', '/writing/tikaurt'],
+          ]}
+          media={<TikauCard />}
+        />
+        <Project
           name="AMD LLM Lab"
           text="Tells you whether a language model fits your GPU, and how fast it should run, before you download it. Backed by 57 runs I measured on an AMD MI300X, from 0.5B to 32B parameters."
           links={[
@@ -184,20 +205,7 @@ export default function Work() {
       </div>
 
       <h3 className="more-title">In development</h3>
-      <div className="projects">
-        <Project
-          wide
-          name="Mobile inference engine"
-          text="A C++ engine I’m writing to run small language models offline on budget Android phones. It writes as fast as llama.cpp on its default settings, with about a tenth of the private memory, the kind that gets apps killed when a phone runs low. Reading a long prompt is still about 11% slower."
-          links={[
-            ['Code', 'https://github.com/VedantJadhav701/Mobile-inference-engine'],
-            ['Full results', 'https://github.com/VedantJadhav701/Mobile-inference-engine/blob/HEAD/bench/results/2026-12-15_phase2_qwen1.5b_q4_0.md'],
-            ['How it works', '/writing/a-phone-llm-engine-with-a-tenth-of-the-memory'],
-          ]}
-          media={<EngineChart />}
-        />
-      </div>
-      <ul className="more more-after">
+      <ul className="more">
         {IN_DEVELOPMENT.map((w) => (
           <li key={w.name}>
             <a href={w.href}>{w.name}</a>

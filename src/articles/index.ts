@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import CropLabels from './crop-labels';
 import Mi300xRuns from './mi300x-runs';
-import PhoneEngine from './phone-engine';
+import TikauRT from './tikaurt';
 
 export type Article = {
   slug: string;
@@ -12,30 +12,34 @@ export type Article = {
   minutes: number;
   /** The before and after numbers shown on the cover. */
   cover: { from: string; to: string; tone: 'leaf' | 'indigo' | 'rose' };
+  /** Room for wide tables and diagrams beside the contents list. */
+  wide?: boolean;
   contents: [id: string, label: string][];
   Body: ComponentType;
 };
 
 export const ARTICLES: Article[] = [
   {
-    slug: 'a-phone-llm-engine-with-a-tenth-of-the-memory',
-    title: 'Same speed, a tenth of the memory: writing my own LLM engine for a phone',
-    summary: 'A 937 MB model was using over 1 GB of private memory on my phone. I got that down to 95 MB without writing any slower.',
-    date: '2026-12-23',
-    dateLabel: '23 December 2026',
-    minutes: 3,
-    cover: { from: '1 GB', to: '95 MB', tone: 'rose' },
+    slug: 'tikaurt',
+    title: 'TikauRT: the phone inference engine that does not lose your chat',
+    summary: 'An AI chat that works without internet, and carries on with the same words after Android closes the app.',
+    date: '2026-12-25',
+    dateLabel: '25 December 2026',
+    minutes: 16,
+    cover: { from: '913 MB', to: '32 MB', tone: 'rose' },
+    wide: true,
     contents: [
-      ['setup', 'What I tested on'],
-      ['twice', 'The model was in memory twice'],
-      ['file', 'Do the work once, in the file'],
-      ['ceiling', 'Why neither one writes faster'],
-      ['background', 'Android quietly takes a core away'],
-      ['quality', 'Checking that it still gives the right answers'],
-      ['limits', 'What isn’t done'],
-      ['links', 'Links'],
+      ['claims', 'What I can claim'],
+      ['ahead', 'Where others are ahead'],
+      ['graphs', 'The measurements'],
+      ['architecture', 'Architecture'],
+      ['techniques', 'The techniques'],
+      ['trust', 'How I know it is right'],
+      ['limits', 'What is missing'],
+      ['setup', 'How I measured'],
+      ['results', 'All results'],
     ],
-    Body: PhoneEngine,
+    Body: TikauRT,
   },
   {
     slug: 'better-labels-beat-a-bigger-model',

@@ -46,15 +46,15 @@ export const CROPS: [string, number][] = [
 // layer_types from the SparkAI-50M-Instruct config.
 export const SPARK_LAYERS = Array.from({ length: 12 }, (_, i) => (i % 6 === 0 ? 'attention' : 'mamba'));
 
-// Qwen2.5-1.5B Q4_0 on a Moto G54, 2 threads, from bench/results in the engine's repository.
-// llama.cpp's memory is with its default settings (mmap and repacking).
-export const ENGINE_MEMORY = [
-  { model: 'My engine', value: 95, label: '95 MB' },
-  { model: 'llama.cpp', value: 1031, label: '1,031 MB' },
+// Llama 3.2 1B on a Moto G54, 20 minutes of load, llama.cpp on its default settings:
+// bench/results/2026-12-24_compare_sustained.md in the TikauRT repository.
+export const TIKAURT_MEMORY = [
+  { model: 'TikauRT', value: 32, label: '32 MB' },
+  { model: 'llama.cpp', value: 913, label: '913 MB' },
 ];
-export const ENGINE_SPEED = [
-  { model: 'My engine', value: 10.17, label: '10.2' },
-  { model: 'llama.cpp', value: 10.33, label: '10.3' },
+export const TIKAURT_SPEED = [
+  { model: 'TikauRT', value: 11.6, label: '11.6' },
+  { model: 'llama.cpp', value: 11.6, label: '11.6' },
 ];
 
 export const IN_DEVELOPMENT: { name: string; text: string; href: string }[] = [

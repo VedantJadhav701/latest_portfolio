@@ -54,7 +54,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="article">
+      <main id="main" className={a.wide ? 'article article-wide' : 'article'}>
         <nav className="toc" aria-label="Contents">
           {contents}
         </nav>
